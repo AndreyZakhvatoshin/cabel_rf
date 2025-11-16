@@ -16,10 +16,8 @@ class EpisodeDenormalizer implements DenormalizerInterface
 
     public function denormalize($data, $class, $format = null, array $context = []): EpisodeDTO
     {
-        // Приведение даты
         $airDate = new \DateTime($data['air_date']);
 
-        // Парсинг episode "S01E02" на части
         if (preg_match('/S(\d+)E(\d+)/', $data['episode'], $matches)) {
             $season = (int)$matches[1];
             $episodeNumber = (int)$matches[2];
